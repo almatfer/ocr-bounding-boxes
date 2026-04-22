@@ -1,0 +1,42 @@
+pipeline:
+  maas:
+    enabled: false
+
+  ocr_api:
+    # Connection
+    api_host: localhost
+    api_port: 8080
+    model: mlx-community/GLM-OCR-bf16 # Required for mlx-vlm
+
+    # URL construction: {api_scheme}://{api_host}:{api_port}{api_path}
+    api_scheme: null # null = auto (https if port 443, else http)
+    api_path: /chat/completions # Remove /v1 prefix
+    api_url: null # Full URL override (optional)
+
+    # Authentication (not needed for local mlx-vlm)
+    api_key: null
+    headers: {}
+
+    # SSL (disabled for local server)
+    verify_ssl: false
+
+    # Timeouts (seconds)
+    connect_timeout: 30
+    request_timeout: 120
+
+    # Retry settings
+    retry_max_attempts: 2
+    retry_backoff_base_seconds: 0.5
+    retry_backoff_max_seconds: 8.0
+
+  page_loader:
+    # Ensure recognition requests include task prompts.
+    task_prompt_mapping:
+      text: "Text Recognition:"
+      table: "Table Recognition:"
+      formula: "Formula Recognition:"
+
+  layout:
+    # Required in self-hosted mode.
+    # Can be a local checkpoint path or a Hugging Face model id.
+    model_dir: PaddlePaddle/PP-DocLayoutV3_safetensors

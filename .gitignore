@@ -1,0 +1,5 @@
+.venv-sdk/
+results/
+__pycache__/
+.DS_Store
+old_files.py
