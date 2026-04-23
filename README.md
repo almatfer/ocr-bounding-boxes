@@ -46,3 +46,10 @@ Por cada imagen procesada se generan en el directorio de salida:
 
 - `glm_bounding_boxes.py` — script principal
 - `config.yaml` — configuración del pipeline OCR (modelo, prompts por tipo de bloque, directorio del modelo de layout)
+
+
+## Referencias
+
+Repositorio de GLM-OCR: [zai-org/glm-ocr](https://github.com/zai-org/glm-ocr) 
+
+Despliegue de mlx-vlm: [zai-org/glm-ocr/mlx-deployment](https://github.com/zai-org/GLM-OCR/blob/main/examples/mlx-deploy/README.md)
